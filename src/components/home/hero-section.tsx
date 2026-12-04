@@ -5,17 +5,19 @@ import { ArrowDown } from "lucide-react";
 import { SplitText } from "@/components/shared/split-text";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
 
 export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-obsidian">
       {/* Background image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1618220179428-22790b461013?w=1920&q=80')",
-        }}
+      <Image
+        src="/images/mobilya/7.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center opacity-40"
       />
 
       {/* Gradient overlay */}

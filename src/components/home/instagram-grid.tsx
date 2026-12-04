@@ -42,7 +42,7 @@ export function InstagramGrid({ products }: InstagramGridProps) {
           >
             <Link href={`/urun/${item.slug}`} className="group relative block h-full overflow-hidden bg-cream-dark">
               <Image
-                src={item.image || "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"}
+                src={item.image || "/images/mobilya/2.jpg"}
                 alt={item.name}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
