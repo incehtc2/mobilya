@@ -48,7 +48,7 @@ export default function GirisPage() {
     <div className="min-h-screen grid lg:grid-cols-2 bg-cream">
       <div className="hidden lg:block relative">
         <Image
-          src="/images/mobilya/3.jpg"
+          src="/images/mobilya/1.jpg"
           alt="Premium mobilya"
           fill
           className="object-cover"

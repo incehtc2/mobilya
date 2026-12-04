@@ -28,7 +28,7 @@ export default function KayitPage() {
     <div className="min-h-screen grid lg:grid-cols-2 bg-cream">
       <div className="hidden lg:block relative">
         <Image
-          src="/images/mobilya/2.jpg"
+          src="/images/mobilya/11.jpg"
           alt="Premium mobilya"
           fill
           className="object-cover"
