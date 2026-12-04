@@ -30,7 +30,8 @@ function DeleteModal({
     setDeleting(true);
     const fd = new FormData();
     fd.append("id", product.id);
-    await deleteProduct(fd);
+    const result = await deleteProduct(fd);
+    if (result?.error) window.alert(result.error);
     onClose();
   }
 

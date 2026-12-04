@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { getCategories, getProducts } from "@/lib/catalog";
 import { FilterSidebar } from "@/components/catalog/filter-sidebar";
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,41 +14,8 @@ interface SearchParams {
   siralama?: string;
 }
 
-async function Products({ searchParams }: { searchParams: SearchParams }) {
-  const supabase = await createClient();
-
-  let query = supabase
-    .from("products")
-    .select("*, categories(id, name, slug, image, created_at)")
-    .gt("stock", 0);
-
-  if (searchParams.kategori) {
-    const { data: cat } = await supabase
-      .from("categories")
-      .select("id")
-      .eq("slug", searchParams.kategori)
-      .single();
-    if (cat) query = query.eq("category_id", cat.id);
-  }
-
-  if (searchParams.min_fiyat) query = query.gte("price", Number(searchParams.min_fiyat));
-  if (searchParams.max_fiyat) query = query.lte("price", Number(searchParams.max_fiyat));
-
-  switch (searchParams.siralama) {
-    case "price_asc": query = query.order("price", { ascending: true }); break;
-    case "price_desc": query = query.order("price", { ascending: false }); break;
-    case "newest": query = query.order("created_at", { ascending: false }); break;
-    default: query = query.order("featured", { ascending: false }).order("created_at", { ascending: false });
-  }
-
-  const { data: products } = await query;
-  return <ProductGrid products={products || []} />;
-}
-
-async function Categories() {
-  const supabase = await createClient();
-  const { data } = await supabase.from("categories").select("*").order("name");
-  return data || [];
+function Products({ searchParams }: { searchParams: SearchParams }) {
+  return <ProductGrid products={getProducts(searchParams)} />;
 }
 
 export default async function KoleksiyonlarPage({
@@ -57,7 +24,7 @@ export default async function KoleksiyonlarPage({
   searchParams: Promise<SearchParams>;
 }) {
   const sp = await searchParams;
-  const categories = await Categories();
+  const categories = getCategories();
 
   return (
     <div className="min-h-screen bg-cream pt-32 pb-24">

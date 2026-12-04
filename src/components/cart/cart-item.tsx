@@ -36,7 +36,7 @@ export function CartItem({ item }: { item: CartItemType }) {
           </button>
         </div>
 
-        <p className="font-body text-sm text-gold">{formatPrice(product.price)}</p>
+        <p className="font-body text-sm text-gold">{formatPrice(product.discount_price ?? product.price)}</p>
 
         <div className="flex items-center gap-3">
           <button

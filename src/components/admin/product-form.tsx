@@ -282,6 +282,7 @@ export function ProductForm({ categories, action, product }: ProductFormProps) {
                     fill
                     className="object-cover"
                     sizes="280px"
+                    unoptimized={imageUrls[0].startsWith("blob:")}
                   />
                 ) : (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-mist/40">

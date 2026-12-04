@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatPrice } from "@/lib/utils";
 
 import { AddToCartButton } from "@/components/product/add-to-cart-button";
@@ -8,10 +8,13 @@ import { ProductDetailClient } from "./product-detail-client";
 import type { Metadata } from "next";
 
 
+export function generateStaticParams() {
+  return getAllProducts().map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const supabase = await createClient();
-  const { data } = await supabase.from("products").select("name, description").eq("slug", slug).single();
+  const data = getProductBySlug(slug);
   return {
     title: data?.name ?? "Ürün",
     description: data?.description ?? undefined,
@@ -20,22 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function UrunPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const supabase = await createClient();
-
-  const { data: product } = await supabase
-    .from("products")
-    .select("*, categories(id, name, slug, image, created_at)")
-    .eq("slug", slug)
-    .single();
+  const product = getProductBySlug(slug);
 
   if (!product) notFound();
 
-  const { data: related } = await supabase
-    .from("products")
-    .select("*, categories(id, name, slug, image, created_at)")
-    .eq("category_id", product.category_id)
-    .neq("id", product.id)
-    .limit(4);
+  const related = getRelatedProducts(product);
 
   return (
     <div className="min-h-screen bg-cream pt-32 pb-24">

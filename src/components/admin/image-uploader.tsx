@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/client";
 import { X, Upload, Loader2, GripVertical, Link as LinkIcon } from "lucide-react";
 
 interface ImageUploaderProps {
@@ -19,26 +18,10 @@ export function ImageUploader({ images, onChange }: ImageUploaderProps) {
 
   async function handleFiles(files: FileList | null) {
     if (!files || files.length === 0) return;
+    // Demo site: dosya sunucuya yüklenmez, sadece tarayıcıda önizlenir.
     setUploading(true);
-    const supabase = createClient();
-    const uploaded: string[] = [];
-
-    for (const file of Array.from(files)) {
-      const ext = file.name.split(".").pop();
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      const { data, error } = await supabase.storage
-        .from("product-images")
-        .upload(path, file, { cacheControl: "3600", upsert: false });
-
-      if (!error && data) {
-        const { data: { publicUrl } } = supabase.storage
-          .from("product-images")
-          .getPublicUrl(data.path);
-        uploaded.push(publicUrl);
-      }
-    }
-
-    onChange([...images, ...uploaded]);
+    const previews = Array.from(files).map((file) => URL.createObjectURL(file));
+    onChange([...images, ...previews]);
     setUploading(false);
   }
 
@@ -96,6 +79,7 @@ export function ImageUploader({ images, onChange }: ImageUploaderProps) {
                 fill
                 className="object-cover"
                 sizes="100px"
+                unoptimized={url.startsWith("blob:")}
               />
 
               {/* Overlay actions */}

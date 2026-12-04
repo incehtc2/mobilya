@@ -1,55 +1,23 @@
 "use server";
+/* eslint-disable @typescript-eslint/no-unused-vars */
 
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { DEMO_MESSAGE } from "@/lib/catalog";
 
-export async function signIn(formData: FormData) {
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({
-    email: String(formData.get("email")),
-    password: String(formData.get("password")),
-  });
-  if (error) return { error: error.message };
-  revalidatePath("/", "layout");
-  const next = String(formData.get("next") || "/");
-  redirect(next);
+// Demo site: üyelik sistemi yok. Formlar çalışır ama işlem yapılmaz.
+
+export async function signIn(_formData: FormData): Promise<{ error: string }> {
+  return { error: `${DEMO_MESSAGE} Üyelik olmadan alışveriş yapabilirsiniz.` };
 }
 
-export async function signUp(formData: FormData) {
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
-    email: String(formData.get("email")),
-    password: String(formData.get("password")),
-    options: {
-      data: { full_name: String(formData.get("fullName")) },
-    },
-  });
-  if (error) return { error: error.message };
-  return { success: "E-posta adresinizi doğrulayın." };
+export async function signUp(_formData: FormData): Promise<{ error?: string; success?: string }> {
+  return { error: `${DEMO_MESSAGE} Üyelik olmadan alışveriş yapabilirsiniz.` };
 }
 
-export async function updateProfile(formData: FormData) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Giriş yapmanız gerekiyor." };
-
-  const { error } = await supabase
-    .from("profiles")
-    .update({
-      full_name: String(formData.get("full_name") || ""),
-      phone: String(formData.get("phone") || "") || null,
-    })
-    .eq("id", user.id);
-
-  if (error) return { error: error.message };
-  revalidatePath("/hesap");
-  return { success: true };
+export async function updateProfile(_formData: FormData): Promise<{ error?: string; success?: boolean }> {
+  return { error: DEMO_MESSAGE };
 }
 
 export async function signOut() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
-  revalidatePath("/", "layout");
   redirect("/");
 }

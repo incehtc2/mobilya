@@ -62,10 +62,13 @@ export const useCartStore = create<CartStore>()(
 
       totalItems: () => get().items.reduce((sum, i) => sum + i.quantity, 0),
       totalPrice: () =>
-        get().items.reduce((sum, i) => sum + i.product.price * i.quantity, 0),
+        get().items.reduce((sum, i) => sum + (i.product.discount_price ?? i.product.price) * i.quantity, 0),
     }),
     {
       name: "arca-cart",
+      // v2: katalog Supabase yerine yerel veriden geliyor; eski sepetlerdeki ürünler/görseller geçersiz
+      version: 2,
+      migrate: () => ({ items: [] }) as unknown as CartStore,
       partialize: (state) => ({ items: state.items }),
     }
   )

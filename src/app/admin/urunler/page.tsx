@@ -1,17 +1,16 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { getAllProducts } from "@/lib/catalog";
 import { ProductTable } from "@/components/admin/product-table";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Admin — Ürünler" };
 
-export default async function AdminUrunlerPage() {
-  const supabase = await createClient();
-  const { data: products } = await supabase
-    .from("products")
-    .select("*, categories(name)")
-    .order("created_at", { ascending: false });
+export default function AdminUrunlerPage() {
+  const products = getAllProducts().map((p) => ({
+    ...p,
+    categories: p.categories ? { name: p.categories.name } : null,
+  }));
 
   return (
     <div>
@@ -26,7 +25,11 @@ export default async function AdminUrunlerPage() {
         </Link>
       </div>
 
-      <ProductTable products={products || []} />
+      <p className="mb-6 font-body text-xs text-mist">
+        Demo modu: ürünler <code>src/data/catalog.ts</code> dosyasından okunur, panelden yapılan değişiklikler kaydedilmez.
+      </p>
+
+      <ProductTable products={products} />
     </div>
   );
 }

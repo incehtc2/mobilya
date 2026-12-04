@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { getDiscountedProducts } from "@/lib/catalog";
 import { ProductCard } from "@/components/catalog/product-card";
 import Link from "next/link";
 import { ArrowLeft, Tag } from "lucide-react";
@@ -12,23 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function KampanyalarPage() {
-  let products: Product[] = [];
-
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase
-      .from("products")
-      .select("*, categories(id, name, slug, image, created_at)")
-      .not("discount_price", "is", null)
-      .gt("stock", 0)
-      .order("created_at", { ascending: false });
-
-    if (data) {
-      products = data as Product[];
-    }
-  } catch {
-    // Supabase not configured
-  }
+  const products: Product[] = getDiscountedProducts();
 
   return (
     <div className="min-h-screen bg-cream pt-32 pb-24">

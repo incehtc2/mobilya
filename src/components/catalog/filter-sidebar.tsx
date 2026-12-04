@@ -25,13 +25,12 @@ export function FilterSidebar({ categories }: FilterSidebarProps) {
   const minPrice = params.get("min_fiyat");
 
   const setParam = useCallback(
-    (key: string, value: string | null) => {
+    (updates: Record<string, string | null>) => {
       const next = new URLSearchParams(params.toString());
 
-      if (value) {
-        next.set(key, value);
-      } else {
-        next.delete(key);
+      for (const [key, value] of Object.entries(updates)) {
+        if (value) next.set(key, value);
+        else next.delete(key);
       }
 
       router.push(`${pathname}?${next.toString()}`);
@@ -69,7 +68,7 @@ export function FilterSidebar({ categories }: FilterSidebarProps) {
         <ul className="space-y-2">
           <li>
             <button
-              onClick={() => setParam("kategori", null)}
+              onClick={() => setParam({ kategori: null })}
               className={cn(
                 "font-body text-sm transition-colors w-full text-left py-1",
                 !activeCategory
@@ -84,7 +83,7 @@ export function FilterSidebar({ categories }: FilterSidebarProps) {
           {categories.map((cat) => (
             <li key={cat.id}>
               <button
-                onClick={() => setParam("kategori", cat.slug)}
+                onClick={() => setParam({ kategori: cat.slug })}
                 className={cn(
                   "font-body text-sm transition-colors w-full text-left py-1",
                   activeCategory === cat.slug
@@ -114,11 +113,9 @@ export function FilterSidebar({ categories }: FilterSidebarProps) {
                 <button
                   onClick={() => {
                     if (isActive) {
-                      setParam("min_fiyat", null);
-                      setParam("max_fiyat", null);
+                      setParam({ min_fiyat: null, max_fiyat: null });
                     } else {
-                      setParam("min_fiyat", String(range.min));
-                      setParam("max_fiyat", String(range.max));
+                      setParam({ min_fiyat: String(range.min), max_fiyat: String(range.max) });
                     }
                   }}
                   className={cn(

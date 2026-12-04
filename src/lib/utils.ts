@@ -34,9 +34,8 @@ export function truncate(text: string, length: number): string {
   return text.slice(0, length).trimEnd() + "…";
 }
 
-export function getImageUrl(path: string | null, bucket = "product-images"): string {
-  if (!path) return "/images/placeholder.jpg";
-  if (path.startsWith("http")) return path;
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  return `${supabaseUrl}/storage/v1/object/public/${bucket}/${path}`;
+export function getImageUrl(path: string | null): string {
+  if (!path) return "/images/mobilya/1.jpg";
+  if (path.startsWith("http") || path.startsWith("/") || path.startsWith("blob:")) return path;
+  return `/${path}`;
 }

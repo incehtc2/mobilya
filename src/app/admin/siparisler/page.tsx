@@ -1,16 +1,13 @@
-import { createClient } from "@/lib/supabase/server";
+import type { Order } from "@/types";
 import { formatPrice } from "@/lib/utils";
 import { ORDER_STATUSES } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Admin — Siparişler" };
 
-export default async function AdminSiparislerPage() {
-  const supabase = await createClient();
-  const { data: orders } = await supabase
-    .from("orders")
-    .select("*")
-    .order("created_at", { ascending: false });
+export default function AdminSiparislerPage() {
+  // Demo site: sipariş kaydı tutulmuyor.
+  const orders: Order[] = [];
 
   return (
     <div>
