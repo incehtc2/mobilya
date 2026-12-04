@@ -20,7 +20,7 @@ export default function HakkimizdaPage() {
       <section className="relative min-h-[60vh] flex items-end overflow-hidden bg-obsidian">
         <div className="absolute inset-0">
           <Image
-            src="/images/mobilya/1.jpg"
+            src="/images/mobilya/2.jpg"
             alt="Atölyemiz"
             fill
             className="object-cover opacity-40"
@@ -68,7 +68,7 @@ export default function HakkimizdaPage() {
         <ParallaxSection offset={50}>
           <div className="relative aspect-[4/5]">
             <Image
-              src="/images/mobilya/9.jpg"
+              src="/images/mobilya/10.jpg"
               alt="Atölyemiz"
               fill
               className="object-cover"
